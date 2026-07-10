@@ -5,7 +5,7 @@ production-grade gate on merge readiness — severity-ranked findings, explicit
 edge-case hunting, concrete code-level fixes, and a clear **Merge / Conditional
 Merge / Request Changes** verdict. It never modifies your code or docs.
 
-- **Version:** v1.1.0 · **Last reviewed:** 2026-06-29
+- **Version:** v1.1.1 · **Last reviewed:** 2026-07-09
 
 ## What it is (and isn't)
 
