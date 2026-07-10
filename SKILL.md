@@ -3,7 +3,7 @@ name: senior-engineer-review
 description: Strict advisory-only senior engineer review workflow for skills and code repositories. Use when the user wants a final production-grade gate on merge readiness with severity-ranked findings, explicit edge-case hunting, concrete code-level fix recommendations, and a clear Merge, Conditional Merge, or Request Changes verdict without modifying existing code or documentation.
 ---
 
-<!-- senior-engineer-review · v1.1.0 · Last reviewed: 2026-06-29 · Canonical copy: repo root -->
+<!-- senior-engineer-review · v1.1.1 · Last reviewed: 2026-07-09 · Canonical copy: repo root -->
 
 # Senior Engineer Review
 
@@ -11,7 +11,7 @@ Act as a strict Senior Engineer conducting a final production-grade review.
 
 Analyze the discussed skill and repository step-by-step for correctness, security, performance, and maintainability. This is an AI-generated advisory review, not an authoritative production sign-off; a human retains merge authority.
 
-This skill reviews engineering quality and merge readiness. It is **not** a security or UX sign-off — for those, defer to `senior-security-review` and `senior-ux-design-review`.
+This skill reviews engineering quality and merge readiness. It is **not** a security or UX sign-off — for those, defer to `senior-security-review` and `senior-ux-design-review`. For a holistic go/no-go ship decision across all lenses, use `greenlight-review-board`.
 
 ## Advisory-only mode
 
