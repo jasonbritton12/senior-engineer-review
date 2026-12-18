@@ -1,0 +1,126 @@
+{
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(SER|SSR|UXR|SQA|SRR|GRB)-[0-9]{3,}$"
+    },
+    "impact": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "severity": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "P0",
+        "P1",
+        "P2",
+        "P3"
+      ]
+    },
+    "effect": {
+      "type": "string",
+      "enum": [
+        "block",
+        "conditional",
+        "advisory"
+      ]
+    },
+    "basis": {
+      "type": "string",
+      "enum": [
+        "Observed",
+        "Inferred",
+        "Assumed",
+        "Unknown"
+      ]
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "High",
+        "Medium",
+        "Low"
+      ]
+    },
+    "verification": {
+      "type": "string",
+      "enum": [
+        "static",
+        "executed",
+        "interactive",
+        "runtime",
+        "external",
+        "reported",
+        "unverified"
+      ]
+    },
+    "location": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "owner": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "fix": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "acceptance": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "check": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "addressed",
+        "partial",
+        "resolved",
+        "regressed",
+        "accepted",
+        "superseded",
+        "unverified"
+      ]
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "defect",
+        "gap"
+      ]
+    },
+    "group": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  },
+  "required": [
+    "id",
+    "impact",
+    "severity",
+    "priority",
+    "effect",
+    "basis",
+    "confidence",
+    "verification",
+    "location",
+    "owner",
+    "fix",
+    "acceptance",
+    "check",
+    "status",
+    "kind",
+    "group"
+  ],
+  "additionalProperties": false
+}

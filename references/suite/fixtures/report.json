@@ -1,0 +1,40 @@
+{
+  "contract_version": "2.0.0",
+  "candidate": "build-12",
+  "environment": "staging",
+  "scope": "upgrade",
+  "review_id": "qa-12",
+  "domain": "SQA",
+  "completeness": "partial",
+  "gate": "block",
+  "reason": "History loss reproduced",
+  "coverage": [
+    "Upgrade verified",
+    "Rollback unverified"
+  ],
+  "findings": [
+    {
+      "id": "SQA-001",
+      "impact": "One saved job disappeared",
+      "severity": "Critical",
+      "priority": "P0",
+      "effect": "block",
+      "basis": "Observed",
+      "confidence": "High",
+      "verification": "executed",
+      "location": "isolated upgrade run 12",
+      "owner": "Engineering",
+      "fix": "Preserve history",
+      "acceptance": "All three records retained",
+      "check": "Repeat upgrade with three jobs",
+      "status": "open",
+      "kind": "defect",
+      "group": "upgrade"
+    }
+  ],
+  "build_inputs": "synthetic-lock-12",
+  "package": "synthetic-package-12",
+  "evidence_id": "synthetic-trial-12",
+  "tier": "n/a",
+  "closures": []
+}

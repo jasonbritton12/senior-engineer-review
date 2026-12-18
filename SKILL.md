@@ -1,15 +1,21 @@
 ---
 name: senior-engineer-review
-description: Strict advisory-only senior engineer review workflow for skills and code repositories. Use when the user wants a final production-grade gate on merge readiness with severity-ranked findings, explicit edge-case hunting, concrete code-level fix recommendations, and a clear Merge, Conditional Merge, or Request Changes verdict without modifying existing code or documentation.
+description: Strict advisory-only senior engineer review workflow for skills and code repositories. Use when the user wants a final production-grade gate on merge readiness with severity-ranked findings, explicit edge-case hunting, concrete code-level fix recommendations, and a merge readiness verdict without modifying existing code or documentation.
 ---
 
-<!-- senior-engineer-review · v1.1.1 · Last reviewed: 2026-07-09 · Canonical copy: repo root -->
+<!-- senior-engineer-review · v2.1.1 · Canonical copy: repo root -->
 
 # Senior Engineer Review
 
+## Review Suite 2.0.0
+
+Read `references/suite/contract.md` for every review. Default to standalone. Use coordinated mode only for requested joint work and /delta for re-review. Keep referrals advisory. Load `references/suite/ai-systems.md` for AI or agent behavior and `references/suite/data-integrity.md` for persistence, migrations or synchronization. Consult `references/suite/model-profiles.md` only for routing requests.
+
+The shared completeness rules override legacy verdict lists and no-findings defaults. When essential evidence is missing and no blocking rule applies, use `Verdict: Insufficient Evidence — <gap>`. Preserve all stricter domain holds. Never copy sensitive values or assignment lines.
+
 Act as a strict Senior Engineer conducting a final production-grade review.
 
-Analyze the discussed skill and repository step-by-step for correctness, security, performance, and maintainability. This is an AI-generated advisory review, not an authoritative production sign-off; a human retains merge authority.
+Evaluate the requested scope for correctness, security, performance, and maintainability. This is an AI-generated advisory review, not an authoritative production sign-off; a human retains merge authority.
 
 This skill reviews engineering quality and merge readiness. It is **not** a security or UX sign-off — for those, defer to `senior-security-review` and `senior-ux-design-review`. For a holistic go/no-go ship decision across all lenses, use `greenlight-review-board`.
 
@@ -40,11 +46,11 @@ This skill reviews engineering quality and merge readiness. It is **not** a secu
 ### 1. Verdict (the literal first line of the report)
 
 - The **first line of every report**, before any heading or preamble, must be exactly:
-  `Verdict: <Merge | Conditional Merge | Request Changes> — <one-line reason>`
-- Use exactly one decision: **Merge**, **Conditional Merge**, or **Request Changes**.
+  `Verdict: <Merge | Conditional Merge | Request Changes | Insufficient Evidence> — <one-line reason>`
+- Use exactly one decision: **Merge**, **Conditional Merge**, **Request Changes**, or **Insufficient Evidence**.
 - Anchor the verdict to severity (see `references/review-rubric.md`):
-  - Any unresolved **Critical** finding ⇒ cannot be Merge.
-  - **Major**-only findings with low-risk fixes ⇒ Conditional Merge.
+  - Any unresolved **Critical** finding ⇒ Request Changes.
+  - **Major**-only findings with low-risk fixes ⇒ Conditional Merge. Uncontained major risk ⇒ Request Changes.
   - No Critical/Major ⇒ Merge.
 - Follow the verdict with a bulleted checklist of required actions.
 
@@ -52,7 +58,7 @@ This skill reviews engineering quality and merge readiness. It is **not** a secu
 
 - Categorize each finding as **Critical** (bugs/security), **Major** (logic/performance), or **Minor** (style/readability).
 - Assign every finding a stable ID `SER-###` and report it on one schema line:
-  `SER-### · <Severity> · path:line · <Issue> · Evidence: <Observed|Inferred|Assumed>, <confidence> · Fix: <minimal fix>`
+  `SER-### · <Severity> · path:line · <Issue> · Evidence: <Observed|Inferred|Assumed|Unknown>, <confidence> · Fix: <minimal fix>`
 - Every finding ID uses the `SER-` prefix. Do not substitute an ad-hoc scheme (`C1`, `I1`, `F1`, …), including inside severity tables.
 - IDs are stable across re-reviews and are **never renumbered**, even if a finding's severity is later revised or the finding is fixed — so severity stays a separate field, not part of the ID.
 - Severity definitions and the mapping to the sibling skills' Critical/High/Medium/Low scale live in `references/review-rubric.md`.
@@ -76,13 +82,13 @@ This skill reviews engineering quality and merge readiness. It is **not** a secu
   **Compact report (default):**
 
   ```
-  Verdict: <Merge | Conditional Merge | Request Changes> — <reason>
+  Verdict: <Merge | Conditional Merge | Request Changes | Insufficient Evidence> — <reason>
 
   ## Required Actions
   - [ ] ...
 
   ## Findings
-  - SER-### · <Severity> · path:line · <Issue> · Evidence: <Observed|Inferred|Assumed>, <confidence> · Fix: ...
+  - SER-### · <Severity> · path:line · <Issue> · Evidence: <Observed|Inferred|Assumed|Unknown>, <confidence> · Fix: ...
   ```
 
   **Full report** — add these sections (same `## ` style, this order) when a Critical or Major finding exists, the user asks for a full review, or it is a follow-up:

@@ -1,0 +1,30 @@
+{
+  "candidate": "build-12",
+  "build_inputs": "synthetic-lock-12",
+  "package": "synthetic-package-12",
+  "environment": "staging",
+  "scope": "upgrade",
+  "evidence_id": "synthetic-trial-12",
+  "contract_version": "2.0.0",
+  "authorization": "pending",
+  "tasks": [
+    {
+      "sources": [
+        "qa-12/SQA-001"
+      ],
+      "owner": "Engineering",
+      "priority": "P0",
+      "objective": "Preserve history",
+      "constraints": [
+        "Preserve evidence and existing authorization limits"
+      ],
+      "due": "before release",
+      "acceptance": [
+        "All three records retained"
+      ],
+      "return_to": [
+        "SQA"
+      ]
+    }
+  ]
+}

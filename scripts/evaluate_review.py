@@ -11,9 +11,9 @@ import re
 import sys
 from pathlib import Path
 
-VERDICTS = ["Request Changes", "Conditional Merge", "Merge"]
+VERDICTS = ["Insufficient Evidence", "Request Changes", "Conditional Merge", "Merge"]
 FINDING_RE = re.compile(r"\bSER-\d{3}\b")
-EVIDENCE_RE = re.compile(r"\b(Observed|Inferred|Assumed|unverified)\b", re.IGNORECASE)
+EVIDENCE_RE = re.compile(r"\b(Observed|Inferred|Assumed|Unknown|unverified)\b", re.IGNORECASE)
 SEVERITY_RE = re.compile(r"\b(Critical|Major|Minor)\b")
 
 
@@ -113,6 +113,11 @@ def main():
         return 1
 
     text = path.read_text(encoding="utf-8")
+    from review_contract import markdown_check
+    try:
+        markdown_check(text, "SER")
+    except ValueError as error:
+        sys.exit(str(error))
     lines = text.splitlines()
     errors = []
     warnings = []
@@ -120,7 +125,7 @@ def main():
     # 1. Verdict present and one of the three states.
     verdict, vidx = find_verdict(text)
     if verdict is None:
-        errors.append("no verdict found (expected Merge / Conditional Merge / Request Changes)")
+        errors.append("no verdict found (expected Insufficient Evidence / Merge / Conditional Merge / Request Changes)")
 
     # 2. Verdict-first: must be the first non-empty line (no title/preamble above).
     if vidx is not None:
@@ -171,7 +176,7 @@ def main():
         if sev.group(1) in ("Critical", "Major") and not EVIDENCE_RE.search(block_text):
             errors.append(
                 f"Critical/Major finding lacks an evidence tag "
-                f"(Observed|Inferred|Assumed): {first[:70]}"
+                f"(Observed|Inferred|Assumed|Unknown): {first[:70]}"
             )
 
     status = "FAIL" if errors else "OK"

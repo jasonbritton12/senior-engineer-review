@@ -1,0 +1,133 @@
+{
+  "type": "object",
+  "properties": {
+    "candidate": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "environment": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "scope": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "required": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "SER",
+          "SSR",
+          "UXR",
+          "SQA",
+          "SRR"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "reports": {
+      "type": "array",
+      "items": {
+        "$ref": "review-report.schema.json"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "build_inputs": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "package": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "evidence_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "contract_version": {
+      "type": "string",
+      "enum": [
+        "2.0.0"
+      ]
+    },
+    "approvals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "requirement": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "owner": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "denied",
+              "approved"
+            ]
+          },
+          "reference": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "candidate": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "package": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "environment": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "scope": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "build_inputs": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "requirement",
+          "owner",
+          "state",
+          "reference",
+          "candidate",
+          "package",
+          "environment",
+          "scope",
+          "build_inputs"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "candidate",
+    "environment",
+    "scope",
+    "required",
+    "reports",
+    "build_inputs",
+    "package",
+    "evidence_id",
+    "contract_version",
+    "approvals"
+  ],
+  "additionalProperties": false
+}

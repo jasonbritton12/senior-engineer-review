@@ -1,5 +1,7 @@
 # Senior Engineer Review Agent Skill
 
+Candidate v2.1.1 bundles [Review Suite 2.0.0](references/suite/contract.md). Invoke `$senior-engineer-review` alone or use /targeted, /full, /tldr, /delta or /handoff. Missing essential evidence can defer a verdict. Run `python3 scripts/review_contract.py report.json` for structured reports.
+
 A strict, advisory-only senior-engineer review skill that gives a final
 production-grade gate on merge readiness — severity-ranked findings, explicit
 edge-case hunting, concrete code-level fixes, and a clear **Merge / Conditional

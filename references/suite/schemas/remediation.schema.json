@@ -1,0 +1,137 @@
+{
+  "type": "object",
+  "properties": {
+    "candidate": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "environment": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "scope": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "contract_version": {
+      "type": "string",
+      "enum": [
+        "2.0.0"
+      ]
+    },
+    "tasks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9._-]+/(SER|SSR|UXR|SQA|SRR)-[0-9]{3,}$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "objective": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "constraints": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "owner": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "P0",
+              "P1",
+              "P2",
+              "P3"
+            ]
+          },
+          "due": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "acceptance": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "return_to": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "SER",
+                "SSR",
+                "UXR",
+                "SQA",
+                "SRR"
+              ]
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "sources",
+          "objective",
+          "constraints",
+          "owner",
+          "priority",
+          "due",
+          "acceptance",
+          "return_to"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "authorization": {
+      "type": "string",
+      "enum": [
+        "pending"
+      ]
+    },
+    "build_inputs": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "package": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "evidence_id": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  },
+  "required": [
+    "candidate",
+    "environment",
+    "scope",
+    "contract_version",
+    "tasks",
+    "authorization",
+    "build_inputs",
+    "package",
+    "evidence_id"
+  ],
+  "additionalProperties": false
+}

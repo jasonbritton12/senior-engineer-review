@@ -1,0 +1,255 @@
+{
+  "contract_version": "2.0.0",
+  "candidate": "demo-rev-A",
+  "scope": "desktop rights workflow",
+  "environment": "offline simulation",
+  "build_inputs": "demo-build-B",
+  "package": "demo-package-C",
+  "evidence_id": "simulated-run-D",
+  "required": [
+    "SER",
+    "SSR",
+    "UXR",
+    "SQA",
+    "SRR"
+  ],
+  "reports": [
+    {
+      "contract_version": "2.0.0",
+      "candidate": "demo-rev-A",
+      "scope": "desktop rights workflow",
+      "environment": "offline simulation",
+      "build_inputs": "demo-build-B",
+      "package": "demo-package-C",
+      "evidence_id": "simulated-run-D",
+      "domain": "SER",
+      "review_id": "SER-demo",
+      "gate": "conditional",
+      "completeness": "partial",
+      "reason": "Guide contradicts the implemented capabilities.",
+      "coverage": [
+        "Synthetic evidence only"
+      ],
+      "findings": [
+        {
+          "id": "SER-001",
+          "severity": "Major",
+          "group": "guide",
+          "impact": "Inspection guide says all operations are disabled.",
+          "kind": "defect",
+          "priority": "P1",
+          "effect": "conditional",
+          "basis": "Observed",
+          "confidence": "High",
+          "verification": "static",
+          "location": "synthetic-case/guide",
+          "owner": "SER",
+          "fix": "Compare the guide with the permission matrix.",
+          "acceptance": "Compare the guide with the permission matrix.",
+          "check": "Compare the guide with the permission matrix.",
+          "status": "open"
+        }
+      ],
+      "closures": [],
+      "tier": "n/a"
+    },
+    {
+      "contract_version": "2.0.0",
+      "candidate": "demo-rev-A",
+      "scope": "desktop rights workflow",
+      "environment": "offline simulation",
+      "build_inputs": "demo-build-B",
+      "package": "demo-package-C",
+      "evidence_id": "simulated-run-D",
+      "domain": "SSR",
+      "review_id": "SSR-demo",
+      "gate": "conditional",
+      "completeness": "partial",
+      "reason": "The release guard is misrepresented.",
+      "coverage": [
+        "Synthetic evidence only"
+      ],
+      "findings": [
+        {
+          "id": "SSR-001",
+          "severity": "High",
+          "group": "guide",
+          "impact": "Typed operations are permitted subject to confirmation.",
+          "kind": "defect",
+          "priority": "P1",
+          "effect": "conditional",
+          "basis": "Observed",
+          "confidence": "High",
+          "verification": "static",
+          "location": "synthetic-case/guide",
+          "owner": "SSR",
+          "fix": "Verify documentation distinguishes authority and consent.",
+          "acceptance": "Verify documentation distinguishes authority and consent.",
+          "check": "Verify documentation distinguishes authority and consent.",
+          "status": "open"
+        }
+      ],
+      "closures": [],
+      "tier": "n/a"
+    },
+    {
+      "contract_version": "2.0.0",
+      "candidate": "demo-rev-A",
+      "scope": "desktop rights workflow",
+      "environment": "offline simulation",
+      "build_inputs": "demo-build-B",
+      "package": "demo-package-C",
+      "evidence_id": "simulated-run-D",
+      "domain": "UXR",
+      "review_id": "UXR-demo",
+      "gate": "undetermined",
+      "completeness": "insufficient",
+      "reason": "Native keyboard entry is unverified.",
+      "coverage": [
+        "Synthetic evidence only"
+      ],
+      "findings": [
+        {
+          "id": "UXR-001",
+          "severity": "Major",
+          "group": "guide",
+          "impact": "The historic audit view and owned recovery are different.",
+          "kind": "defect",
+          "priority": "P1",
+          "effect": "conditional",
+          "basis": "Observed",
+          "confidence": "High",
+          "verification": "static",
+          "location": "synthetic-case/guide",
+          "owner": "UXR",
+          "fix": "Distinguish the two routes in the guide.",
+          "acceptance": "Distinguish the two routes in the guide.",
+          "check": "Distinguish the two routes in the guide.",
+          "status": "open"
+        },
+        {
+          "id": "UXR-002",
+          "severity": "Unassessed",
+          "group": "speech",
+          "impact": "Speech worked after pointer input only.",
+          "kind": "gap",
+          "priority": "P1",
+          "effect": "conditional",
+          "basis": "Observed",
+          "confidence": "High",
+          "verification": "reported",
+          "location": "synthetic-case/speech",
+          "owner": "UXR",
+          "fix": "Observe keyboard entry or record disposition.",
+          "acceptance": "Observe keyboard entry or record disposition.",
+          "check": "Observe keyboard entry or record disposition.",
+          "status": "unverified"
+        }
+      ],
+      "closures": [],
+      "tier": "unassessed"
+    },
+    {
+      "contract_version": "2.0.0",
+      "candidate": "demo-rev-A",
+      "scope": "desktop rights workflow",
+      "environment": "offline simulation",
+      "build_inputs": "demo-build-B",
+      "package": "demo-package-C",
+      "evidence_id": "simulated-run-D",
+      "domain": "SQA",
+      "review_id": "SQA-demo",
+      "gate": "undetermined",
+      "completeness": "insufficient",
+      "reason": "A passing test run does not prove native speech.",
+      "coverage": [
+        "Synthetic evidence only"
+      ],
+      "findings": [
+        {
+          "id": "SQA-001",
+          "severity": "Unassessed",
+          "group": "speech",
+          "impact": "Nested consent announcement was not observed.",
+          "kind": "gap",
+          "priority": "P1",
+          "effect": "conditional",
+          "basis": "Observed",
+          "confidence": "High",
+          "verification": "reported",
+          "location": "synthetic-case/speech",
+          "owner": "SQA",
+          "fix": "Verify the nested announcement or record disposition.",
+          "acceptance": "Verify the nested announcement or record disposition.",
+          "check": "Verify the nested announcement or record disposition.",
+          "status": "unverified"
+        }
+      ],
+      "closures": [],
+      "tier": "n/a"
+    },
+    {
+      "contract_version": "2.0.0",
+      "candidate": "demo-rev-A",
+      "scope": "desktop rights workflow",
+      "environment": "offline simulation",
+      "build_inputs": "demo-build-B",
+      "package": "demo-package-C",
+      "evidence_id": "simulated-run-D",
+      "domain": "SRR",
+      "review_id": "SRR-demo",
+      "gate": "conditional",
+      "completeness": "partial",
+      "reason": "Current build inputs differ from the packaged snapshot.",
+      "coverage": [
+        "Synthetic evidence only"
+      ],
+      "findings": [
+        {
+          "id": "SRR-001",
+          "severity": "Medium",
+          "group": "binding",
+          "impact": "An updated development lock differs from the earlier package.",
+          "kind": "defect",
+          "priority": "P1",
+          "effect": "conditional",
+          "basis": "Observed",
+          "confidence": "High",
+          "verification": "static",
+          "location": "synthetic-case/binding",
+          "owner": "SRR",
+          "fix": "Document the accepted build delta against the selected package.",
+          "acceptance": "Document the accepted build delta against the selected package.",
+          "check": "Document the accepted build delta against the selected package.",
+          "status": "open"
+        }
+      ],
+      "closures": [],
+      "tier": "n/a"
+    }
+  ],
+  "approvals": [
+    {
+      "requirement": "Distribution",
+      "owner": "Release owner",
+      "state": "pending",
+      "reference": "No recorded decision",
+      "candidate": "demo-rev-A",
+      "package": "demo-package-C",
+      "scope": "desktop rights workflow",
+      "environment": "offline simulation",
+      "build_inputs": "demo-build-B"
+    },
+    {
+      "requirement": "Operational use",
+      "owner": "Release owner",
+      "state": "pending",
+      "reference": "No recorded decision",
+      "candidate": "demo-rev-A",
+      "package": "demo-package-C",
+      "scope": "desktop rights workflow",
+      "environment": "offline simulation",
+      "build_inputs": "demo-build-B"
+    }
+  ]
+}

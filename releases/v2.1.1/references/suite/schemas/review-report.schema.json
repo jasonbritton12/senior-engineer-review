@@ -1,0 +1,175 @@
+{
+  "type": "object",
+  "properties": {
+    "candidate": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "environment": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "scope": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "contract_version": {
+      "type": "string",
+      "enum": [
+        "2.0.0"
+      ]
+    },
+    "review_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]+$"
+    },
+    "domain": {
+      "type": "string",
+      "enum": [
+        "SER",
+        "SSR",
+        "UXR",
+        "SQA",
+        "SRR",
+        "GRB"
+      ]
+    },
+    "completeness": {
+      "type": "string",
+      "enum": [
+        "complete",
+        "partial",
+        "insufficient"
+      ]
+    },
+    "gate": {
+      "type": "string",
+      "enum": [
+        "pass",
+        "conditional",
+        "block",
+        "undetermined"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "coverage": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "\\S"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "finding.schema.json"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "build_inputs": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "package": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "evidence_id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "closures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "finding": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "resolved",
+              "superseded"
+            ]
+          },
+          "reference": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "verified_by": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "result": {
+            "type": "string",
+            "enum": [
+              "passed",
+              "scope-change-verified"
+            ]
+          },
+          "candidate": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "scope": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "finding",
+          "decision",
+          "reference",
+          "verified_by",
+          "result",
+          "candidate",
+          "scope"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "tier": {
+      "type": "string",
+      "enum": [
+        "n/a",
+        "unassessed",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ]
+    }
+  },
+  "required": [
+    "candidate",
+    "environment",
+    "scope",
+    "contract_version",
+    "review_id",
+    "domain",
+    "completeness",
+    "gate",
+    "reason",
+    "coverage",
+    "findings",
+    "build_inputs",
+    "package",
+    "evidence_id",
+    "closures",
+    "tier"
+  ],
+  "additionalProperties": false
+}
